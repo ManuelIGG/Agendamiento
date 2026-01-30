@@ -1,0 +1,244 @@
+/* ============================================ */
+/* calendario.css - Mobile-first responsive */
+/* ============================================ */
+
+/* Variables si no están definidas en global */
+:root {
+  --color-primary: #037C32;
+  --color-light: #ecf0f1;
+  --color-dark: #2c3e50;
+}
+
+/* Contenedor */
+.calendario-container {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding: 16px;
+    max-width: 1100px;
+    margin: 0 auto 30px;
+}
+
+/* Header */
+.calendario-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.calendario-titulo {
+    font-size: 18px;
+    color: var(--color-dark);
+    text-align: center;
+    flex: 1;
+}
+
+.btn-nav {
+    background: var(--color-primary);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+/* ========================= */
+/* VISTA MÓVIL (por defecto) */
+/* ========================= */
+
+.calendario-lista {
+    display: block;
+}
+
+.item-dia {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+}
+
+.item-dia.hoy {
+    border-left: 4px solid var(--color-primary);
+}
+
+.item-dia-header {
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.lista-citas-dia {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cita-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    color: #fff;
+    font-size: 13px;
+    word-break: break-word;
+}
+
+.cita-item .cita-item-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.cita-hora {
+    background: rgba(255,255,255,0.12);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: #fff;
+    min-width: 56px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.cita-text {
+    color: #fff;
+    font-size: 13px;
+}
+
+.cita-meta {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+/* estado colores (móvil y desktop) */
+.cita-pendiente { background: linear-gradient(135deg,#f39c12,#e67e22); }
+.cita-realizada { background: linear-gradient(135deg,#2ecc71,#27ae60); }
+.cita-cancelada { background: linear-gradient(135deg,#e74c3c,#c0392b); }
+
+.sin-citas {
+    color: #7f8c8d;
+    font-size: 13px;
+}
+
+/* leyenda */
+.leyenda {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.leyenda-color {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+}
+
+/* ================================= */
+/* VISTA GRID - se activa en >= 769px */
+/* ================================= */
+
+.calendario-grid {
+    display: none; /* oculto por defecto; se muestra en escritorio */
+}
+
+/* estilos de celdas grid (para escritorio) */
+.dia-semana {
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-dark);
+    padding: 12px;
+    background: var(--color-light);
+    border-radius: 6px;
+}
+
+.dia-vacio { background: transparent; }
+
+.dia-celda {
+    min-height: 110px;
+    background: white;
+    border: 1px solid #f1f1f1;
+    border-radius: 8px;
+    padding: 8px;
+    transition: all 0.2s;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.dia-numero {
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.citas-dia {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+}
+
+.cita-mini {
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cita-mini:hover { transform: translateY(-2px); }
+
+/* dia actual */
+.dia-actual {
+    background: linear-gradient(135deg,#e8f5e9,#c8e6c9);
+    border: 1px solid var(--color-primary);
+}
+
+/* ================================= */
+/* MEDIA QUERIES - puntos de ruptura */
+/* ================================= */
+
+@media (min-width: 769px) {
+    /* ocultar lista, mostrar grid */
+    .calendario-lista { display: none; }
+    .calendario-grid { 
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 10px;
+        align-items: start;
+    }
+
+    .calendario-header { margin-bottom: 18px; }
+
+    .calendario-titulo { font-size: 22px; text-align: center; }
+}
+
+@media (min-width: 1000px) {
+    .calendario-container { padding: 28px; }
+    .dia-celda { min-height: 140px; }
+    .dia-numero { font-size: 16px; }
+    .btn-nav { width: 40px; height: 40px; }
+}
+
+/* pequeñas mejoras para accesibilidad / legibilidad */
+.cita-item, .cita-mini { line-height: 1.1; }
