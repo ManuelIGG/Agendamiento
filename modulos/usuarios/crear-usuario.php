@@ -1,11 +1,18 @@
 <?php
-require_once '../../includes/header.php';
-require_once '../../includes/navbar.php';
+// PRIMERO: Iniciar sesión y validar
+session_start();
+require_once '../../config/conexion.php';
+require_once '../../includes/funciones.php';
 
+// Validar que sea admin ANTES de cargar el header
 if (!esAdmin()) {
     header('Location: ../reportes/dashboard.php');
     exit;
 }
+
+// DESPUÉS: Cargar header y navbar
+require_once '../../includes/header.php';
+require_once '../../includes/navbar.php';
 ?>
 
 <div class="container">

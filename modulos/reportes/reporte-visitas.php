@@ -1,6 +1,3 @@
-<!-- ============================================ -->
-<!-- ARCHIVO: modulos/reportes/reporte-visitas.php -->
-<!-- ============================================ -->
 <?php
 require_once '../../includes/header.php';
 require_once '../../includes/navbar.php';

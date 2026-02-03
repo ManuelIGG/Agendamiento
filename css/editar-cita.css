@@ -1,0 +1,101 @@
+
+/* Reutilizar estilos de crear-cita-mejorado.php */
+.tipo-badge-container {
+    margin-bottom: 25px;
+}
+
+.badge-tipo-cliente-large,
+.badge-tipo-evento-large {
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge-tipo-cliente-large {
+    background: linear-gradient(135deg, #00A651 0%, #008F3D 100%);
+    color: white;
+}
+
+.badge-tipo-evento-large {
+    background: linear-gradient(135deg, #E30613 0%, #C50511 100%);
+    color: white;
+}
+
+.form-section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 25px 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-section-title:first-child {
+    margin-top: 0;
+}
+
+.form-section-title i {
+    color: #00A651;
+    font-size: 20px;
+}
+
+.alert {
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    display: flex;
+    align-items: start;
+    gap: 15px;
+    border: 2px solid;
+}
+
+.alert i {
+    font-size: 28px;
+    margin-top: 5px;
+}
+
+.alert-warning {
+    background: #fffbea;
+    color: #856404;
+    border-color: #FFD700;
+}
+
+.alert div strong {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.alert div p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.form-text {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.text-muted {
+    color: #6c757d;
+}
+
+.form-text i {
+    margin-right: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+    }
+}

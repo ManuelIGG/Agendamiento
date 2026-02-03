@@ -1,4 +1,3 @@
-// Validación de formularios
 document.addEventListener('DOMContentLoaded', function() {
     
     // Mostrar alertas con auto-ocultamiento

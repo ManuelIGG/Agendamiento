@@ -1,5 +1,7 @@
 <?php
-session_start();
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
 require_once '../../config/config.php';
 
 // Si ya hay sesión, redirigir al calendario    
@@ -96,8 +98,17 @@ if (isset($_SESSION['error_login'])) {
             </div>
             
             <div class="login-footer">
-                <p>&copy; <?php echo date('Y'); ?> AraAgrícola. Todos los derechos reservados.</p>
-            </div>
+            <p>&copy; <?php echo date('Y'); ?> AraAgrícola. Todos los derechos reservados.</p>
+            <p>Ing. Manuel Gomez</p>
+        </div>
+        <style>
+            .login-footer p {
+                margin: 5px 0;
+                font-size: 14px;
+                color: #000000;
+                text-shadow: 1px 1px 3px rgba(0, 184, 18, 0.5);
+            }
+        </style>
         </div>
     </div>
 </body>

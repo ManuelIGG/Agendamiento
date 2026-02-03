@@ -1,244 +1,741 @@
-/* ============================================ */
-/* calendario.css - Mobile-first responsive */
-/* ============================================ */
 
-/* Variables si no están definidas en global */
+/* ========================================
+   VARIABLES
+   ======================================== */
 :root {
-  --color-primary: #037C32;
-  --color-light: #ecf0f1;
-  --color-dark: #2c3e50;
+    --verde: #00A651;
+    --verde-oscuro: #008F3D;
+    --verde-sec: #27ae60;
+    --rojo: #E30613;
+    --rojo-oscuro: #C50511;
+    --amarillo: #FFD700;
+    --amarillo-oscuro: #e6c200;
 }
 
-/* Contenedor */
-.calendario-container {
-    background: white;
+/* ========================================
+   WRAPPER
+   ======================================== */
+.cal-wrapper {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 12px 30px;
+}
+
+/* ========================================
+   ESTADÍSTICAS COMPACTAS
+   ======================================== */
+.cal-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.cal-stat {
+    background: #fff;
     border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-    padding: 16px;
-    max-width: 1100px;
-    margin: 0 auto 30px;
-}
-
-/* Header */
-.calendario-header {
+    padding: 10px 6px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border-left: 4px solid #dee2e6;
 }
 
-.calendario-titulo {
+.cal-stat i {
     font-size: 18px;
-    color: var(--color-dark);
+    color: #6c757d;
+    width: 20px;
     text-align: center;
-    flex: 1;
 }
 
-.btn-nav {
-    background: var(--color-primary);
-    color: white;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: inline-flex;
+.cal-stat-data {
+    display: flex;
+    flex-direction: column;
+}
+
+.cal-stat-num {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    line-height: 1.1;
+}
+
+.cal-stat-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #6c757d;
+    letter-spacing: 0.3px;
+    margin-top: 2px;
+}
+
+/* Colores stats */
+.cal-stat-total    { border-left-color: var(--verde); }
+.cal-stat-total i  { color: var(--verde); }
+
+.cal-stat-pending    { border-left-color: var(--amarillo); }
+.cal-stat-pending i  { color: var(--amarillo-oscuro); }
+
+.cal-stat-done    { border-left-color: var(--verde-sec); }
+.cal-stat-done i  { color: var(--verde-sec); }
+
+.cal-stat-citas    { border-left-color: var(--verde-oscuro); }
+.cal-stat-citas i  { color: var(--verde-oscuro); }
+
+.cal-stat-eventos    { border-left-color: var(--rojo); }
+.cal-stat-eventos i  { color: var(--rojo); }
+
+/* ========================================
+   BOTÓN NUEVA CITA
+   ======================================== */
+.btn-nueva-cita {
+    display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px;
+    background: linear-gradient(135deg, var(--verde-oscuro), var(--verde));
+    color: #fff;
     text-decoration: none;
-}
-
-/* ========================= */
-/* VISTA MÓVIL (por defecto) */
-/* ========================= */
-
-.calendario-lista {
-    display: block;
-}
-
-.item-dia {
-    background: #fff;
-    border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 10px;
-    box-shadow: 0 1px 6px rgba(0,0,0,0.06);
-}
-
-.item-dia.hoy {
-    border-left: 4px solid var(--color-primary);
-}
-
-.item-dia-header {
+    border-radius: 10px;
     font-weight: 700;
-    color: var(--color-dark);
-    margin-bottom: 8px;
-    font-size: 14px;
+    font-size: 15px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 10px rgba(0,166,81,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.lista-citas-dia {
-    list-style: none;
-    padding: 0;
+.btn-nueva-cita:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,166,81,0.4);
+    color: #fff;
+}
+
+.btn-nueva-cita i {
+    font-size: 18px;
+}
+
+/* ========================================
+   NAVEGACIÓN MES
+   ======================================== */
+.cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.cal-titulo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c3e50;
+    text-transform: capitalize;
     margin: 0;
 }
 
-.cita-item {
+.cal-nav-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--verde);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 16px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.cal-nav-btn:hover {
+    background: var(--verde-oscuro);
+    transform: scale(1.08);
+    color: #fff;
+}
+
+/* ========================================
+   GRILLA CALENDARIO
+   ======================================== */
+.cal-grid-container {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Días de la semana */
+.cal-dias-semana {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background: var(--verde-oscuro);
+}
+
+.cal-dias-semana span {
+    text-align: center;
+    padding: 10px 0;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Grilla de celdas */
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+}
+
+/* Celda base */
+.cal-celda {
+    border: 1px solid #f0f0f0;
+    min-height: 72px;
+    padding: 6px 5px;
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 8px;
-    border-radius: 6px;
-    margin-bottom: 6px;
-    color: #fff;
-    font-size: 13px;
-    word-break: break-word;
 }
 
-.cita-item .cita-item-row {
+/* Otro mes */
+.cal-celda-otro {
+    background: #fafafa;
+}
+
+.cal-celda-otro .cal-num {
+    color: #c8cdd2;
+}
+
+/* Mes actual */
+.cal-celda-actual {
+    background: #fff;
+}
+
+/* Hoy */
+.cal-celda-hoy {
+    background: #eefaf3;
+}
+
+.cal-celda-hoy .cal-num {
+    background: var(--verde);
+    color: #fff;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
     display: flex;
-    gap: 8px;
     align-items: center;
-}
-
-.cita-hora {
-    background: rgba(255,255,255,0.12);
-    padding: 4px 8px;
-    border-radius: 4px;
+    justify-content: center;
     font-weight: 700;
-    color: #fff;
-    min-width: 56px;
-    text-align: center;
+}
+
+/* Número de día */
+.cal-num {
     font-size: 12px;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 4px;
+    line-height: 1;
 }
 
-.cita-text {
+/* ========================================
+   PUNTOS DE CITAS
+   ======================================== */
+.cal-puntos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    margin-top: 2px;
+}
+
+.cal-punto {
+    width: 10px;
+    height: 10px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    outline: none;
+}
+
+.cal-punto:hover,
+.cal-punto:focus {
+    transform: scale(1.5);
+    box-shadow: 0 0 6px rgba(0,0,0,0.3);
+    z-index: 2;
+}
+
+/* Forma: cliente = círculo, evento = cuadrado redondeado */
+.cal-punto-cliente {
+    border-radius: 50%;
+}
+
+.cal-punto-evento {
+    border-radius: 3px;
+}
+
+/* Color por estado */
+.cal-punto-pendiente  { background: var(--amarillo); }
+.cal-punto-realizada  { background: var(--verde-sec); }
+.cal-punto-cancelada  { background: var(--rojo); }
+
+/* Botón +N */
+.cal-punto-mas {
+    background: var(--verde-oscuro);
     color: #fff;
-    font-size: 13px;
+    border: none;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 5px;
+    cursor: pointer;
+    line-height: 1.4;
+    transition: background 0.2s;
+    outline: none;
 }
 
-.cita-meta {
-    font-size: 12px;
-    opacity: 0.9;
+.cal-punto-mas:hover {
+    background: var(--verde);
 }
 
-/* estado colores (móvil y desktop) */
-.cita-pendiente { background: linear-gradient(135deg,#f39c12,#e67e22); }
-.cita-realizada { background: linear-gradient(135deg,#2ecc71,#27ae60); }
-.cita-cancelada { background: linear-gradient(135deg,#e74c3c,#c0392b); }
-
-.sin-citas {
-    color: #7f8c8d;
-    font-size: 13px;
+/* ========================================
+   LEYENDA
+   ======================================== */
+.cal-leyenda {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 18px;
+    padding: 14px 16px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
 }
 
-/* leyenda */
-.leyenda {
+.cal-leyenda-grupo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cal-leyenda-titulo {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6c757d;
+    text-transform: uppercase;
+}
+
+.cal-leyenda-items {
     display: flex;
     gap: 12px;
-    margin-top: 12px;
-    flex-wrap: wrap;
 }
 
-.leyenda-item {
+.cal-leyenda-item {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 13px;
+    gap: 5px;
+    font-size: 12px;
+    color: #495057;
+    font-weight: 500;
 }
 
-.leyenda-color {
-    width: 14px;
-    height: 14px;
-    border-radius: 4px;
+.cal-leyenda-item .cal-punto {
+    width: 12px;
+    height: 12px;
+    cursor: default;
 }
 
-/* ================================= */
-/* VISTA GRID - se activa en >= 769px */
-/* ================================= */
-
-.calendario-grid {
-    display: none; /* oculto por defecto; se muestra en escritorio */
+/* ========================================
+   CELDAS TAPPABLE — feedback visual al tocar
+   ======================================== */
+.cal-celda-tappable {
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0,166,81,0.15);
+    user-select: none;
 }
 
-/* estilos de celdas grid (para escritorio) */
-.dia-semana {
-    text-align: center;
-    font-weight: bold;
-    color: var(--color-dark);
-    padding: 12px;
-    background: var(--color-light);
-    border-radius: 6px;
+.cal-celda-tappable:active {
+    background: #dff5e8 !important;
 }
 
-.dia-vacio { background: transparent; }
+.cal-celda-tappable.panel-activo {
+    background: #d4f0e0 !important;
+    box-shadow: inset 0 0 0 2px var(--verde);
+}
 
-.dia-celda {
-    min-height: 110px;
-    background: white;
-    border: 1px solid #f1f1f1;
-    border-radius: 8px;
-    padding: 8px;
-    transition: all 0.2s;
-    overflow: hidden;
+/* ========================================
+   PANEL OVERLAY (fondo oscuro)
+   ======================================== */
+.panel-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    z-index: 998;
+    backdrop-filter: blur(2px);
+    animation: fadeIn 0.2s ease;
+}
+
+.panel-overlay.activo {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ========================================
+   PANEL INFERIOR (bottom sheet)
+   ======================================== */
+.panel-inferior {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -6px 30px rgba(0,0,0,0.18);
+    z-index: 999;
+    max-height: 65vh;
     display: flex;
     flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.32s cubic-bezier(.4,0,.2,1);
+    will-change: transform;
 }
 
-.dia-numero {
+.panel-inferior.activo {
+    transform: translateY(0);
+}
+
+/* Ficha de arrastre (indicador visual) */
+.panel-ficha {
+    width: 42px;
+    height: 5px;
+    background: #dee2e6;
+    border-radius: 3px;
+    margin: 10px auto 4px;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   PANEL HEADER
+   ======================================== */
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px 12px;
+    flex-shrink: 0;
+}
+
+.panel-header-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.panel-fecha {
+    font-size: 17px;
     font-weight: 700;
-    color: var(--color-dark);
-    margin-bottom: 6px;
+    color: #2c3e50;
+}
+
+.panel-cantidad {
+    font-size: 12px;
+    color: #6c757d;
+    font-weight: 600;
+}
+
+.panel-cierre {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background: #f0f0f0;
+    color: #6c757d;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.panel-cierre:active {
+    background: #e0e0e0;
+}
+
+/* ========================================
+   PANEL LISTA DE CITAS
+   ======================================== */
+.panel-lista {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 14px 20px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Cada item de la lista */
+.panel-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 12px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.18s;
+    -webkit-tap-highlight-color: rgba(0,166,81,0.12);
+}
+
+.panel-item:active {
+    background: #f0faf4;
+}
+
+.panel-item + .panel-item {
+    margin-top: 4px;
+}
+
+/* Indicador de tipo+estado (círculo grande, tapeable) */
+.panel-item-icono {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+/* Colores fondo según estado */
+.panel-icono-pendiente  { background: #fff8d6; }
+.panel-icono-realizada  { background: #d4f4dd; }
+.panel-icono-cancelada  { background: #fdd7d9; }
+
+/* Color icono según tipo */
+.panel-icono-cliente { color: var(--verde-oscuro); }
+.panel-icono-evento  { color: var(--rojo); }
+
+/* Info central */
+.panel-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.panel-item-nombre {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2c3e50;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.panel-item-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 3px;
+    font-size: 13px;
+    color: #6c757d;
+}
+
+.panel-item-meta i {
+    font-size: 11px;
+    color: #adb5bd;
+}
+
+/* Badge estado dentro del item */
+.panel-item-badge {
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+.panel-badge-pendiente  { background: #fff3cd; color: #856404; }
+.panel-badge-realizada  { background: #d4f4dd; color: var(--verde-oscuro); }
+.panel-badge-cancelada  { background: #fdd7d9; color: var(--rojo-oscuro); }
+
+/* Flecha derecha */
+.panel-item-arrow {
+    color: var(--verde);
+    font-size: 15px;
+    flex-shrink: 0;
+}
+
+/* Estado vacío (día sin citas — no debería aparecer, pero por si acaso) */
+.panel-vacio {
+    text-align: center;
+    padding: 30px 16px;
+    color: #6c757d;
     font-size: 14px;
 }
 
-.citas-dia {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    overflow: hidden;
-}
-
-.cita-mini {
-    padding: 6px;
-    border-radius: 6px;
-    font-size: 12px;
-    color: white;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.cita-mini:hover { transform: translateY(-2px); }
-
-/* dia actual */
-.dia-actual {
-    background: linear-gradient(135deg,#e8f5e9,#c8e6c9);
-    border: 1px solid var(--color-primary);
-}
-
-/* ================================= */
-/* MEDIA QUERIES - puntos de ruptura */
-/* ================================= */
-
-@media (min-width: 769px) {
-    /* ocultar lista, mostrar grid */
-    .calendario-lista { display: none; }
-    .calendario-grid { 
-        display: grid;
-        grid-template-columns: repeat(7, 1fr);
-        gap: 10px;
-        align-items: start;
+/* ========================================
+   RESPONSIVE — TABLET
+   ======================================== */
+@media (max-width: 768px) {
+    .cal-stats {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
     }
 
-    .calendario-header { margin-bottom: 18px; }
+    .cal-stat {
+        padding: 8px 4px;
+        gap: 6px;
+    }
 
-    .calendario-titulo { font-size: 22px; text-align: center; }
+    .cal-stat i {
+        font-size: 15px;
+    }
+
+    .cal-stat-num {
+        font-size: 16px;
+    }
+
+    .cal-stat-label {
+        font-size: 8px;
+    }
+
+    .cal-celda {
+        min-height: 62px;
+    }
 }
 
-@media (min-width: 1000px) {
-    .calendario-container { padding: 28px; }
-    .dia-celda { min-height: 140px; }
-    .dia-numero { font-size: 16px; }
-    .btn-nav { width: 40px; height: 40px; }
+/* ========================================
+   RESPONSIVE — MÓVIL
+   ======================================== */
+@media (max-width: 480px) {
+    .cal-wrapper {
+        padding: 0 8px 24px;
+    }
+
+    /* Stats: 3 arriba, 2 abajo centrados */
+    .cal-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .cal-stat:nth-child(4),
+    .cal-stat:nth-child(5) {
+        grid-column: span 1;
+    }
+
+    /* Centrar los últimos 2 si solo son 2 en la fila */
+    .cal-stats::after {
+        content: '';
+        grid-column: span 1;
+    }
+
+    .cal-stat {
+        padding: 8px 5px;
+        gap: 6px;
+        border-radius: 8px;
+    }
+
+    .cal-stat-num {
+        font-size: 17px;
+    }
+
+    .cal-stat-label {
+        font-size: 8px;
+    }
+
+    /* Nav */
+    .cal-titulo {
+        font-size: 18px;
+    }
+
+    .cal-nav-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+
+    /* Celdas más ajustadas */
+    .cal-celda {
+        min-height: 54px;
+        padding: 4px 3px;
+    }
+
+    .cal-num {
+        font-size: 11px;
+    }
+
+    .cal-celda-hoy .cal-num {
+        width: 20px;
+        height: 20px;
+        font-size: 11px;
+    }
+
+    .cal-punto {
+        width: 8px;
+        height: 8px;
+    }
+
+    .cal-punto-mas {
+        font-size: 8px;
+        padding: 1px 4px;
+    }
+
+    /* Dias semana */
+    .cal-dias-semana span {
+        padding: 8px 0;
+        font-size: 10px;
+    }
+
+    /* Leyenda */
+    .cal-leyenda {
+        gap: 14px;
+        padding: 12px;
+    }
+
+    .cal-leyenda-grupo {
+        gap: 6px;
+    }
+
+    .cal-leyenda-items {
+        gap: 8px;
+    }
+
+    .cal-leyenda-item {
+        font-size: 11px;
+    }
+
+    /* Popup */
+    .cal-popup {
+        width: 92%;
+        max-width: 95vw;
+    }
 }
 
-/* pequeñas mejoras para accesibilidad / legibilidad */
-.cita-item, .cita-mini { line-height: 1.1; }
+/* ========================================
+   RESPONSIVE — MUY PEQUEÑO (320px)
+   ======================================== */
+@media (max-width: 360px) {
+    .cal-celda {
+        min-height: 48px;
+    }
+
+    .cal-punto {
+        width: 7px;
+        height: 7px;
+    }
+
+    .cal-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cal-stats::after {
+        display: none;
+    }
+}

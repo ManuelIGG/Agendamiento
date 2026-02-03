@@ -1,6 +1,3 @@
-<!-- ============================================ -->
-<!-- ARCHIVO: modulos/reportes/estadisticas.php -->
-<!-- ============================================ -->
 <?php
 require_once '../../includes/header.php';
 require_once '../../includes/navbar.php';

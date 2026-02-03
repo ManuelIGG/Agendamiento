@@ -1,0 +1,262 @@
+
+/* ========================================
+   TABS
+   ======================================== */
+.tabs-container {
+    margin-bottom: 20px;
+}
+
+.tabs {
+    display: flex;
+    gap: 0;
+    background: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    border: 2px solid #e9ecef;
+    border-bottom: none;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px 20px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: #6c757d;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+}
+
+.tab-btn i {
+    font-size: 18px;
+}
+
+.tab-btn:hover {
+    background: rgba(0, 166, 81, 0.05);
+    color: var(--brand-green);
+}
+
+.tab-btn.active {
+    background: white;
+    color: var(--brand-green);
+    border-bottom: 3px solid var(--brand-green);
+}
+
+/* ========================================
+   CONTENIDO DE TABS
+   ======================================== */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   SECCIONES DEL FORMULARIO
+   ======================================== */
+.form-section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin: 25px 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-section-title:first-child {
+    margin-top: 0;
+}
+
+.form-section-title i {
+    color: var(--brand-green);
+    font-size: 20px;
+}
+
+/* ========================================
+   BÚSQUEDA EN TIEMPO REAL
+   ======================================== */
+#buscarCliente,
+#buscarVendedor,
+#buscarVendedorEvento {
+    margin-bottom: 10px;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+#buscarCliente:focus,
+#buscarVendedor:focus,
+#buscarVendedorEvento:focus {
+    outline: none;
+    border-color: var(--brand-green);
+    box-shadow: 0 0 0 3px rgba(0, 166, 81, 0.1);
+}
+
+#selectCliente,
+#selectVendedor,
+#selectVendedorEvento {
+    width: 100%;
+    height: auto;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 14px;
+}
+
+#selectCliente option,
+#selectVendedor option,
+#selectVendedorEvento option {
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    margin-bottom: 2px;
+}
+
+#selectCliente option:hover,
+#selectVendedor option:hover,
+#selectVendedorEvento option:hover {
+    background-color: #f0f9f4;
+}
+
+#selectCliente option:checked,
+#selectVendedor option:checked,
+#selectVendedorEvento option:checked {
+    background-color: var(--brand-green);
+    color: white;
+}
+
+.form-hint {
+    display: block;
+    margin-top: 8px;
+    color: #666;
+    font-size: 13px;
+    font-style: italic;
+}
+
+.no-resultados {
+    background-color: #fff3cd !important;
+    color: #856404 !important;
+    text-align: center;
+    padding: 12px !important;
+    pointer-events: none;
+}
+
+/* ========================================
+   INPUTS ESPECÍFICOS DE EVENTOS
+   ======================================== */
+.input-evento {
+    font-size: 15px;
+    padding: 12px;
+}
+
+.input-evento::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+/* ========================================
+   INFO BOX
+   ======================================== */
+.info-box {
+    background: #e7f3ff;
+    border-left: 4px solid #e5f321;
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-radius: 4px;
+    display: flex;
+    gap: 15px;
+    align-items: start;
+}
+
+.info-box i {
+    color: #33aa00;
+    font-size: 24px;
+    margin-top: 2px;
+}
+
+.info-box strong {
+    color: #33aa00;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.info-box p {
+    margin: 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* ========================================
+   ESTILOS COMUNES
+   ======================================== */
+.input-disabled {
+    background-color: #e9ecef;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.form-text {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+}
+
+.form-text i {
+    margin-right: 5px;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 768px) {
+    .tabs {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        border-radius: 0;
+    }
+    
+    .tab-btn.active {
+        border-bottom: none;
+        border-left: 3px solid var(--brand-green);
+    }
+    
+    .form-section-title {
+        font-size: 16px;
+    }
+}
